@@ -59,7 +59,27 @@
       );
     }
 
-  </style>
+  
+    .mobile-nav{
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      max-height: calc(100vh - 80px);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+      z-index: 40;
+    }
+
+    .mobile-nav.active{
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+</style>
 
 </head>
 
@@ -120,9 +140,20 @@
       </a>
 
       <!-- Mobile -->
-      <button class="md:hidden text-white">
+      <button class="mobile-menu-button md:hidden text-white" aria-label="Toggle navigation" aria-expanded="false">
         <i data-lucide="menu" class="w-7 h-7"></i>
       </button>
+      <div class="mobile-nav md:hidden mt-4 rounded-3xl bg-[#081226]/95 px-5 py-5 text-white shadow-xl">
+        <nav class="flex flex-col gap-4">
+          <a href="index.html" class="block hover:text-blue-300 transition">Home</a>
+          <a href="tours.html" class="block hover:text-blue-300 transition">Tours</a>
+          <a href="about.html" class="block hover:text-blue-300 transition">About</a>
+          <a href="services.html" class="block hover:text-blue-300 transition">Services</a>
+          <a href="contact.html" class="block hover:text-blue-300 transition">Contact</a>
+          <a href="contact.html" class="inline-flex justify-center bg-blue-600 hover:bg-blue-700 transition text-white px-6 py-3 rounded-full text-sm font-extrabold mt-3">Book Now</a>
+        </nav>
+      </div>
+
 
     </div>
 
@@ -513,6 +544,10 @@
         <div class="flex flex-wrap items-center gap-3">
           <span class="flex items-center gap-2 rounded-2xl border border-white/20 bg-white/30 px-4 py-3 text-sm text-black shadow-sm transition hover:border-yellow-400">
             <i data-lucide="map-pin" class="w-4 h-4 text-yellow-400"></i>
+            Bali
+          </span>
+          <span class="flex items-center gap-2 rounded-2xl border border-white/20 bg-white/30 px-4 py-3 text-sm text-black shadow-sm transition hover:border-yellow-400">
+            <i data-lucide="map-pin" class="w-4 h-4 text-yellow-400"></i>
             Gokarna
           </span>
           <span class="flex items-center gap-2 rounded-2xl border border-white/20 bg-white/30 px-4 py-3 text-sm text-black shadow-sm transition hover:border-yellow-400">
@@ -591,7 +626,7 @@
 
 <!-- ================= FOOTER ================= -->
 
-<footer class="footer-gradient text-gray-300 pt-20 pb-10">
+<footer class="bg-[#020817] text-gray-300 pt-20 pb-10">
 
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
@@ -602,16 +637,19 @@
 
         <div class="flex items-center gap-4 mb-6">
 
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-12 h-12 rounded-full border-2 border-yellow-400 overflow-hidden">
-              <img src="logo.png" width="500" height="500" style="image-rendering: -webkit-optimize-contrast;" class="w-12 h-12 rounded-full object-cover border-2 border-yellow-400" alt="Tourza logo">
-            </div>
-            <h2 class="text-white text-xl font-extrabold mb-6">Tourza</h2>
-          </div>
+          <img
+            src="logo.png"
+            alt="Tourza Logo"
+            class="w-12 h-12 rounded-full object-contain bg-white p-1 border-2 border-yellow-400 flex-shrink-0"
+          >
+
+          <h2 class="text-white text-2xl font-extrabold tracking-wide">
+            Tourza
+          </h2>
 
         </div>
 
-        <p class="text-gray-400 leading-8 text-sm">
+        <p class="text-sm leading-8 text-gray-400">
           Extraordinary travel experiences crafted for every explorer. From authentic budget stays to premium getaways, we make the world accessible.
         </p>
 
@@ -620,7 +658,7 @@
       <!-- Links -->
       <div>
 
-        <h3 class="text-white text-xl font-extrabold mb-6">
+        <h3 class="text-white text-lg font-extrabold mb-6">
           Quick Links
         </h3>
 
@@ -639,25 +677,25 @@
       <!-- Contact -->
       <div>
 
-        <h3 class="text-white text-xl font-extrabold mb-6">
+        <h3 class="text-white text-lg font-extrabold mb-6">
           Contact Info
         </h3>
 
         <div class="space-y-5 text-sm">
 
           <p class="flex items-center gap-3">
-            <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
+            <i data-lucide="mail" class="w-4 h-4"></i>
             travelwithtourza@gmail.com
           </p>
 
           <p class="flex items-center gap-3">
-            <i data-lucide="phone" class="w-4 h-4 text-green-400"></i>
-            +91 87961 63086
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            +91 9217547722, +91 87961 63086
           </p>
 
           <p class="flex items-center gap-3">
-            <i data-lucide="map-pin" class="w-4 h-4 text-blue-400"></i>
-            New Delhi, India
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            Gurugram, Haryana, India
           </p>
 
         </div>
@@ -667,12 +705,12 @@
       <!-- Newsletter -->
       <div>
 
-        <h3 class="text-white text-xl font-extrabold mb-6">
+        <h3 class="text-white text-lg font-extrabold mb-6">
           Newsletter
         </h3>
 
-        <p class="text-gray-400 text-sm mb-5 leading-7">
-          Get exclusive travel deals and inspiration.
+        <p class="text-sm text-gray-400 mb-5 leading-7">
+          Get exclusive travel updates and curated destination inspiration.
         </p>
 
         <form id="newsletter-form" class="flex" onsubmit="handleNewsletterSubmit(event)">
@@ -680,23 +718,23 @@
           <input id="newsletter-email"
             type="email"
             placeholder="Your email"
-            class="w-full bg-[#0f172a] border border-gray-700 px-4 py-3 outline-none rounded-l-lg"
+            class="w-full bg-[#0f172a] border border-gray-700 px-4 py-3 outline-none"
           />
 
-          <button type="submit" class="bg-blue-600 hover:bg-blue-700 transition px-5 rounded-r-lg font-bold">
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 transition px-5 font-semibold">
             Subscribe
           </button>
 
         </form>
 
-        <!-- Social -->
+        <!-- Social Icons -->
         <div class="flex gap-4 mt-6">
 
           <a href="https://www.instagram.com/travelwithtourza" target="_blank" class="inline-flex w-10 h-10 items-center justify-center">
             <img src="insta-icon.png" alt="Instagram icon" class="w-10 h-10 rounded-full object-contain p-2 bg-white/10 hover:bg-white/20 transition-all" />
           </a>
 
-          <a href="https://wa.me/919210777661" target="_blank" class="inline-flex w-10 h-10 items-center justify-center">
+          <a href="https://wa.me/919217547722?text=Hello%20Tourza!%20I%20would%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener noreferrer" class="inline-flex w-10 h-10 items-center justify-center">
             <img src="whatsapp-icon.png" alt="WhatsApp icon" class="w-10 h-10 rounded-full object-contain p-2 bg-white/10 hover:bg-white/20 transition-all" />
           </a>
 
@@ -707,7 +745,7 @@
     </div>
 
     <!-- Bottom -->
-    <div class="border-t border-[#1e293b] mt-16 pt-8 flex flex-col md:flex-row justify-between gap-4 text-sm text-gray-500">
+    <div class="border-t border-gray-800 mt-16 pt-8 flex flex-col md:flex-row justify-between gap-4 text-sm text-gray-500">
 
       <p>
         © 2026 Tourza. All rights reserved.
@@ -744,6 +782,43 @@
       emailInput.value = '';
     }
   }
+</script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var menuButton = document.querySelector('.mobile-menu-button');
+    var mobileNav = document.querySelector('.mobile-nav');
+    var navLinks = mobileNav ? mobileNav.querySelectorAll('a') : [];
+    
+    if (!menuButton || !mobileNav) return;
+    
+    // Toggle menu on button click
+    menuButton.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = mobileNav.classList.toggle('active');
+      menuButton.setAttribute('aria-expanded', isOpen);
+    });
+    
+    // Close menu when a link is clicked
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function (e) {
+        e.stopPropagation();
+        mobileNav.classList.remove('active');
+        menuButton.setAttribute('aria-expanded', false);
+      });
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function (e) {
+      if (mobileNav.classList.contains('active') && 
+          !mobileNav.contains(e.target) && 
+          !menuButton.contains(e.target)) {
+        mobileNav.classList.remove('active');
+        menuButton.setAttribute('aria-expanded', false);
+      }
+    });
+  });
 </script>
 
 </body>
